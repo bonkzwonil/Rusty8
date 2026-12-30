@@ -1,0 +1,14 @@
+[package]
+name = "rusty8-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rusty8"
+path = "src/main.rs"
+
+[dependencies]
+rusty8-core = { path = "../core" }
+rusty8-host = { path = "../host" }
+rusty8-panel = { path = "../panel" }

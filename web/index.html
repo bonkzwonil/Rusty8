@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusty/8, a PDP-8 in Rust</title>
+<meta name="description" content="Rusty/8: a PDP-8 minicomputer in the browser: front panel, tapes, disks and terminal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b0a09'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ffb23e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/terminal.css">
+<link rel="stylesheet" href="css/media.css">
+</head>
+<body>
+<main>
+  <h1 class="visually-hidden">Rusty/8, a PDP-8 in Rust</h1>
+  <nav class="parts" aria-label="Parts of the machine">
+    <a href="#panel">Panel</a><a href="#terminal">Terminal</a><a href="#software">Software</a><a href="#media">Drives</a>
+  </nav>
+  <div id="notice" role="alert" hidden></div>
+  <noscript><p class="notice">This page runs a computer in JavaScript and WebAssembly. Allow scripts to start it.</p></noscript>
+  <div class="column">
+    <section id="panel" aria-label="Front panel"></section>
+    <section id="settings" aria-label="Machine settings" hidden>
+      <div class="choice" id="speed" role="radiogroup" aria-labelledby="speed-label">
+        <b id="speed-label">Speed</b>
+        <label><input type="radio" name="speed" value="0.1"><span>0.1x</span></label>
+        <label><input type="radio" name="speed" value="1"><span>1x</span></label>
+        <label><input type="radio" name="speed" value="10"><span>10x</span></label>
+        <label><input type="radio" name="speed" value="Infinity"><span>Max</span></label>
+      </div>
+      <div class="choice" id="model" role="radiogroup" aria-labelledby="model-label">
+        <b id="model-label">Processor</b>
+        <label title="PDP-8/I of 1968: 1.5 microseconds per memory cycle; PAUSE lights during input and output"><input type="radio" name="model" value="i"><span>8/I</span></label>
+        <label title="PDP-8/E of 1970: 1.2 microseconds per memory cycle, byte swap instruction, no PAUSE"><input type="radio" name="model" value="e"><span>8/E</span></label>
+      </div>
+      <button type="button" class="btn" id="reset" title="Stops the machine and clears registers and devices. Memory, tapes and disks stay.">Reset</button>
+    </section>
+    <section id="media" aria-label="Tapes and disks"></section>
+  </div>
+  <div class="column">
+    <section id="terminal" aria-label="Terminal"></section>
+    <section id="software" class="media" aria-label="Software" hidden></section>
+    <section id="programs" aria-label="Programs for the lamps" hidden>
+      <h2>Programs for the lamps</h2>
+      <ul id="demos"></ul>
+      <details>
+        <summary>Toggle in a program yourself</summary>
+        <p>This one counts in the accumulator. Each octal digit is three switches; up is 1.</p>
+        <ol>
+          <li>Press STOP. Set the switch register to 0200, the field switches down, and press LOAD ADD.</li>
+          <li>Set 7001 (add one) and press DEP.</li>
+          <li>Set 5200 (jump to 0200) and press DEP.</li>
+          <li>Set 0200, press LOAD ADD, then START.</li>
+          <li>Put SING INST up: the machine halts, and each CONT runs one instruction. With SING STEP it is one memory cycle: watch FETCH, DEFER and EXECUTE.</li>
+        </ol>
+        <p>From the keyboard: Tab to the switch register and type the four digits. Arrow keys move, Space flips a switch.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<footer>Rusty/8 (C)2026-2027 Mathias Menzel-Nielsen</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

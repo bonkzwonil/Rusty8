@@ -1,0 +1,71 @@
+/* Front panel. Colours of the drawing after the photo of 1968: grey cabinet, black glass. */
+#panel {
+  --cabinet: #aaa596; --face-rust: #a9562a; --face-cream: #e6ddc8; --ochre: #d8932a;
+  --label: #e9e2d0;
+}
+.panel-frame { position: relative; max-width: min(100%, max(680px, 175vh)); min-width: 0; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.panel-art { display: block; width: 100%; height: auto; font-family: "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif; }
+.panel-light { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.panel-art .cabinet { fill: var(--cabinet); }
+.panel-art .glass { fill: #0b0a09; stroke: #6f6b60; stroke-width: 1.5; }
+.panel-art .bar { fill: #9c5327; }
+.panel-art .ochre { fill: var(--ochre); }
+.panel-art .rust { fill: var(--face-rust); }
+.panel-art .cream { fill: var(--face-cream); }
+.panel-art .lettering path { fill: none; stroke: #f4ecda; stroke-width: 2.6; stroke-linejoin: round; }
+.panel-art .frame { fill: none; stroke: #8f8a7c; stroke-width: 1; }
+.panel-art .line { fill: none; stroke: #cfc9b8; stroke-width: 1; }
+.panel-art .label { fill: var(--label); font-size: 10px; letter-spacing: .03em; text-anchor: middle; }
+.panel-art .label.left { text-anchor: start; }
+.panel-art .label.small { font-size: 9px; letter-spacing: 0; }
+.panel-art.narrow .label { font-size: 11.5px; letter-spacing: 0; }
+.panel-art.compact .label { font-size: 13px; letter-spacing: 0; }
+.panel-art.compact .label.small { font-size: 10.5px; }
+.panel-art .subtitle { fill: #f4ecda; font-size: 14px; text-anchor: end; }
+.panel-art.narrow .subtitle { font-size: 12px; }
+.panel-art.compact .subtitle { font-size: 16px; }
+.panel-art .crib { fill: #bdb6a5; font-size: 10px; }
+.panel-art .crib.head { fill: var(--ochre); }
+.panel-art .lens { fill: url(#lens); stroke: #46382b; stroke-width: 1; }
+.panel-art .lock { fill: #8d897d; stroke: #d4cfc0; stroke-width: 1; }
+.panel-art .lock-core { fill: #5e5a50; stroke: #35322c; }
+.panel-art .lock-slot { stroke: #15130f; stroke-width: 3; stroke-linecap: round; }
+
+.rocker { cursor: pointer; touch-action: none; outline: none; }
+.rocker .well { fill: #050403; }
+.rocker .paddle { transform: translateY(6px); transition: transform 55ms ease-out; }
+.rocker .face { fill: var(--face-cream); transition: fill 55ms; }
+.rocker.rust .face { fill: var(--face-rust); }
+/* a paddle that is down faces away from the light */
+.rocker[role=switch]:not(.on) .face { fill: #c9c0aa; }
+.rocker.rust[role=switch]:not(.on) .face { fill: #8d4521; }
+.rocker .edge { transition: opacity 55ms; }
+.rocker .edge.above { fill: #fffaf0; }
+.rocker .edge.below { fill: #8f8672; opacity: 0; }
+.rocker.rust .edge.above { fill: #d98a55; }
+.rocker.rust .edge.below { fill: #5a2a12; }
+.rocker .shine { fill: #fff; opacity: .35; }
+.rocker.on .paddle { transform: translateY(-6px); }
+.rocker.on .edge.above { opacity: 0; }
+.rocker.on .edge.below { opacity: 1; }
+/* the momentary keys rest up and go down under the finger */
+.rocker[role=button] .paddle { transform: translateY(-3px); }
+.rocker[role=button] .edge.above { opacity: 0; }
+.rocker[role=button] .edge.below { opacity: 1; }
+.rocker.pressed[role=button] .paddle { transform: translateY(5px); }
+.rocker.pressed[role=button] .edge.above { opacity: 1; }
+.rocker.pressed[role=button] .edge.below { opacity: 0; }
+.rocker .focus { fill: none; stroke: none; }
+.rocker:focus-visible .focus { stroke: #ffcf6b; stroke-width: 2.5; }
+
+.panel-below { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; margin-top: 12px; }
+.panel-state { margin: 0; }
+.panel-values { order: 1; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.panel-values div { display: flex; gap: 6px; flex: 1 0 auto; }
+.panel-values dt { color: var(--muted); min-width: 1.5em; }
+.panel-values dd { margin: 0; font-family: var(--mono); }
+.panel-values.running dd { color: var(--muted); }
+.panel-sound { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .rocker .paddle, .rocker .edge, .rocker .face { transition: none; } }
+@media (min-width: 1360px) { .panel-frame { max-width: min(100%, max(680px, 92vh)); margin-left: 0; } }

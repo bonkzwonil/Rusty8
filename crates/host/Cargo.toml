@@ -1,0 +1,8 @@
+[package]
+name = "rusty8-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rusty8-core = { path = "../core" }

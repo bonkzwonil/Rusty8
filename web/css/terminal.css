@@ -1,0 +1,111 @@
+/* Teletype ASR-33 and VT52 */
+.terminal {
+  container-type: inline-size;
+  --ink: #2b2433; --paper: #eadfb6; --case: #b9b2a0; --phosphor: #dbe7f2; --tube: #0d1216;
+}
+.term-bar, .term-keys, .term-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.term-bar { justify-content: space-between; align-items: end; }
+.term-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.terminal button, .terminal select {
+  font: inherit; font-size: 14px; color: var(--cream); background: transparent;
+  border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; cursor: pointer;
+}
+.terminal select { background: var(--bg); }
+.terminal button:hover { border-color: var(--muted); }
+.terminal button[aria-pressed="true"] { background: var(--cream); color: var(--bg); border-color: var(--cream); }
+
+.term-tabs button { border-color: transparent; border-bottom: 0; border-radius: 4px 4px 0 0; padding: 7px 12px; position: relative; }
+.term-tabs button[aria-selected="true"] { background: var(--case); color: #1d1a15; font-weight: 600; }
+.term-tabs button.is-idle:not([aria-selected="true"]) { color: var(--muted); padding-inline: 8px; }
+.term-tabs button.is-unseen::after {
+  content: ""; position: absolute; top: 6px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--lamp);
+}
+.term-look { display: flex; padding-bottom: 6px; }
+.term-look button:first-child { border-radius: 3px 0 0 3px; }
+.term-look button:last-child { border-radius: 0 3px 3px 0; margin-left: -1px; }
+
+/* the housing */
+.term-body {
+  position: relative; background: var(--case); padding: 14px; border-radius: 0 6px 10px 10px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), inset 0 -10px 18px -8px rgb(0 0 0 / .35);
+}
+.term-body:focus-within { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.term-input {
+  position: absolute; left: 24px; bottom: 40px; width: 2em; height: 1.4em; padding: 0; border: 0; outline: 0;
+  resize: none; overflow: hidden; opacity: 0; font-size: 16px; pointer-events: none;
+}
+
+/* paper: 72 columns, never smaller than 12px type; narrow screens scroll sideways */
+.tty { font: max(12px, min(17px, calc((100cqw - 90px) / 44))) / 1.36 var(--mono); font-variant-ligatures: none; }
+.tty-scroll { height: clamp(300px, 62vh, 620px); overflow: auto; background: #181512; border-radius: 3px; overscroll-behavior: contain; }
+.tty-feed { min-height: 100%; width: max-content; min-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.tty-paper {
+  flex: 1; display: flex; flex-direction: column; width: calc(72ch + 4em); padding: 2em 2em .5em;
+  color: var(--ink); background: linear-gradient(90deg, #cfc498, var(--paper) 5%, #f0e7c4 50%, var(--paper) 95%, #cfc498);
+  cursor: text;
+}
+.tty-row { position: relative; white-space: pre; height: 1.36em; flex: none; text-shadow: 0 0 .5px var(--ink); }
+.tty-row:first-child { margin-top: auto; }
+.tty-row span { position: absolute; left: 0; top: 0; user-select: none; }
+.tty-row ::selection, .tty-row::selection { background: #6d5f9a55; }
+.tty-rail {
+  position: sticky; bottom: 0; flex: none; width: calc(72ch + 4em); height: 1.5em; padding: 0 2em;
+  background: linear-gradient(#0a0908, #3a352e 35%, #1b1815); border-top: 1px solid #0006;
+}
+/* the type wheel under the place that prints next */
+.tty-head {
+  width: 1ch; height: 100%; position: relative;
+}
+.tty-head::before {
+  content: ""; position: absolute; left: -.55ch; right: -.55ch; top: 0; bottom: .2em; border-radius: 2px 2px 4px 4px;
+  background: repeating-linear-gradient(#d9d2c0 0 2px, #8d8674 2px 4px);
+}
+.tty-head::after {
+  content: ""; position: absolute; left: calc(50% - .35em); top: -.3em; border: .35em solid transparent; border-top: 0; border-bottom: .3em solid #d9d2c0;
+}
+
+/* beside the panel: leave room for the software list below the terminal */
+@media (min-width: 1360px) { .tty-scroll { height: clamp(300px, 100vh - 480px, 620px); } }
+
+/* glass */
+.vt {
+  --row: 1.3em; font: max(12px, min(20px, calc((100cqw - 130px) / 49.5))) / 1.3 var(--mono); font-variant-ligatures: none;
+  background: #1c1a17; border-radius: 10px; padding: clamp(6px, 2cqw, 22px);
+}
+.vt-scroll {
+  overflow-x: auto; background: radial-gradient(ellipse at 50% 40%, #182027, var(--tube) 75%);
+  border-radius: 14px / 18px; padding: 1em 1.2em; box-shadow: inset 0 0 24px #000;
+}
+.vt-screen { position: relative; width: 80ch; margin: 0 auto; color: var(--phosphor); text-shadow: 0 0 5px #a9c8e655; cursor: text; }
+.vt-row { height: var(--row); white-space: pre; }
+.vt-row .b { color: #fff; font-weight: 700; }
+.vt-row .u { text-decoration: underline; }
+.vt-row .r { background: var(--phosphor); color: var(--tube); text-shadow: none; }
+.vt-row .k { animation: term-blink 1s steps(1) infinite; }
+.vt-cursor { position: absolute; left: 0; top: 0; width: 1ch; height: var(--row); border-bottom: 2px solid var(--phosphor); animation: term-blink 1s steps(1) infinite; }
+.vt-cursor[hidden] { display: none; }
+@keyframes term-blink { 50% { opacity: 0; } }
+
+.term-body.is-ringing { animation: term-ring .25s; }
+@keyframes term-ring { 30% { background-color: #e8e0c8; } }
+
+.term-keys { margin-top: 10px; }
+.term-hint { color: var(--muted); font-size: 14px; margin-left: 4px; }
+.term-options { margin-top: 10px; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.term-options label { display: inline-flex; align-items: center; gap: 6px; }
+.term-options input { accent-color: var(--lamp); margin: 0; width: 16px; height: 16px; }
+.term-options [data-clear] { margin-left: auto; }
+
+@container (max-width: 640px) {
+  .term-body { padding: 8px; }
+  .term-tabs button { padding: 7px 9px; }
+  .term-tabs button.is-idle:not([aria-selected="true"]) { padding-inline: 6px; }
+  .tty-scroll { height: 52vh; }
+  .tty-paper, .tty-rail { width: calc(72ch + 2em); padding-inline: 1em; }
+  .terminal .term-keys button { padding: 9px 11px; }
+  .term-options [data-clear] { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-row .k, .vt-cursor, .term-body.is-ringing { animation: none; }
+}

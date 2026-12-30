@@ -1,0 +1,70 @@
+/* Shared colours and fonts. The look is the PDP-8/I: black glass, cream and rust keys, warm lamps. */
+:root {
+  --bg: #17130f; --glass: #0e0c0a; --cream: #e8dcc0; --rust: #7a3e1d; --muted: #b9ab93; --lamp: #ffb23e;
+  --line: #3a3128;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+  --mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--cream); font: 15px/1.45 var(--sans); }
+main { max-width: 1920px; margin: 0 auto; padding: 12px 16px 32px; display: flex; flex-direction: column; gap: 24px; }
+/* one column in reading order; from 1360px on two, see below */
+.column { display: contents; }
+#panel, #settings { order: 1; } #terminal { order: 2; } #software { order: 3; } #media { order: 4; } #programs { order: 5; }
+#settings { margin-top: -10px; }
+section { min-width: 0; }
+h2 { font-size: 19px; font-weight: 600; line-height: 1.25; margin: 0 0 10px; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.notice { max-width: 70ch; margin: 8vh auto; padding: 18px 22px; background: var(--glass); border-left: 4px solid var(--lamp); }
+.notice p { margin: 0; }
+
+/* Buttons and choices of the page frame */
+.btn { min-height: 38px; padding: 0 18px; color: var(--cream); background: var(--rust); border: 0; border-radius: 4px; cursor: pointer; }
+.btn:hover { background: #914c25; }
+#settings { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 28px; }
+.choice { display: flex; flex: none; align-items: center; }
+.choice b { margin-right: 13px; font-weight: normal; }
+.choice label { position: relative; flex: 0 0 60px; cursor: pointer; }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice span { display: grid; place-items: center; min-height: 38px; background: var(--glass); border: 1px solid var(--line); margin-left: -1px; }
+.choice label:hover span { background: #231d17; }
+.choice input:checked + span { background: var(--cream); color: #1b1611; border-color: var(--cream); }
+.choice input:focus-visible + span { outline: 2px solid var(--lamp); outline-offset: 2px; z-index: 1; position: relative; }
+
+#demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+#demos li { display: grid; border-top: 1px solid var(--line); }
+#demos button { padding: 11px 0 13px 24px; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; position: relative; }
+#demos button::before { content: ""; position: absolute; left: 3px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: #2b2019; box-shadow: 0 0 0 1px #5a4838; }
+#demos button[aria-current]::before { background: var(--lamp); box-shadow: 0 0 10px 1px #ff9a1f99; }
+#demos strong { display: block; font-weight: 600; }
+#demos button:hover strong { color: var(--lamp); }
+#demos span { color: var(--muted); }
+details { margin-top: 10px; max-width: 72ch; }
+summary { padding: 6px 0; cursor: pointer; }
+ol { padding-left: 24px; }
+li { margin: 3px 0; }
+
+/* quick way between the parts where they stand below each other */
+.parts { position: sticky; top: 0; z-index: 5; display: flex; margin: -12px -16px -12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.parts a { flex: 1; padding: 11px 4px 9px; text-align: center; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.parts a:hover, .parts a[aria-current] { color: var(--cream); }
+.parts a[aria-current] { border-color: var(--lamp); }
+section { scroll-margin-top: 56px; }
+@media (max-width: 800px) {
+  main { padding: 12px 8px 24px; gap: 20px; }
+  .parts { margin-inline: -8px; }
+}
+
+/* Two columns: machine on the left, paper work on the right, all in one view */
+@media (min-width: 1360px) {
+  main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(680px, 1fr); align-items: start; gap: 24px; }
+  main > :not(.column) { grid-column: 1 / -1; }
+  main > .visually-hidden { grid-column: 1; }
+  .parts { display: none; }
+  .column { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+}
+footer { padding: 4px 16px 20px; text-align: center; color: var(--muted); font-size: 13px; }

@@ -3,3 +3,5 @@
 /web/*.wasm
 /.guix-root
 /.claude
+/web/media/*
+!/web/media/README.md

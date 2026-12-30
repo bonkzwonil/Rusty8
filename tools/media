@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# The software in web/media/. None of it is in git; os8, tss8 and dec are published with the
+# page (see web/media/README.md), to everything else the page only links.
+#
+#   tools/media fetch [site]   (./mk fetch) download what media-sources.txt lists and check the
+#                              hashes; `site` = only what is published with the page
+#   tools/media list           write the lists from media-catalog.txt:
+#       bundled.json    for the page as it is published: other files only as links
+#       media.json      the same with all files that are here
+#       start/*.pdp8    command files for the native program
+set -e
+tools="$(dirname "$(readlink -f "$0")")"
+out="$tools/../web/media"
+mkdir -p "$out"; out="$(readlink -f "$out")"
+
+check() { echo "$1  $2" | sha256sum --check --status 2>/dev/null; }
+
+# A line of the list: hash, URL, target. A target ending in / is a directory
+# in which the archive is unpacked; the archive itself stays in .cache.
+fetch() {
+    local bad=0 sum url to file tmp
+    mkdir -p "$out/.cache"
+    while read -r sum url to; do
+        case "$sum" in ''|'#'*) continue ;; esac
+        case "$1:$to" in site:os8/*|site:tss8/*|site:dec/*) ;; site:*) continue ;; esac
+        case "$to" in */) file="$out/.cache/$(basename "$url")" ;; *) file="$out/$to" ;; esac
+        if ! check "$sum" "$file"; then
+            echo "$url"
+            mkdir -p "$(dirname "$file")"
+            tmp="$out/.cache/part"
+            if ! curl -fsSL --retry 2 --max-time 300 -A 'Mozilla/5.0 (compatible; media-fetch)' -o "$tmp" "$url"; then
+                echo "  not loaded" >&2; bad=1; continue
+            fi
+            if ! check "$sum" "$tmp"; then
+                echo "  wrong contents: $(sha256sum <"$tmp"), expected $sum" >&2; rm "$tmp"; bad=1; continue
+            fi
+            mv "$tmp" "$file"
+        fi
+        case "$to" in */)
+            [ -e "$out/$to" ] && continue
+            mkdir -p "$out/$to"
+            case "$url" in
+                *.zip) unzip -qo "$file" -d "$out/$to" ;;
+                *) gzip -dc "$file" | tar -xf - -C "$out/$to" --no-same-owner ;; # gzip also reads .Z
+            esac ;;
+        esac
+    done <"$tools/media-sources.txt"
+    return $bad
+}
+
+drive() { # kind unit -> name on the operator console
+    case "$1" in dectape) echo "dt$2" ;; rk05) echo "rk$2" ;; rx01) echo "rx$2" ;; rf08) echo rf ;; reader) echo ptr ;; esac
+}
+
+start_file() { # uses the variables of list
+    local m k u f lock_=""
+    echo "; $name"
+    echo "; $note"
+    for m in $mounts; do
+        IFS=: read -r k u f <<<"$m"
+        echo "attach $(drive "$k" "$u") ../$f"
+    done
+    if [ "$kind" = bin ]; then
+        echo "load ../$file"
+        echo "go${start:+ $start}"
+        return
+    fi
+    [ "$unit" != 0 ] && [ -z "$mounts" ] && echo "attach dt0 ../$os8"
+    [ "$lock" = lock ] && lock_="-r "
+    echo "attach $lock_$(drive "$kind" "$unit") ../$file"
+    echo "boot $(drive "$kind" 0)"
+}
+
+# System tape for entries that belong into another drive
+os8=os8/al-4711c-ba-os8-v3d-1.1978.tu56
+
+link() { # file -> where it can be downloaded
+    local sum url to
+    while read -r sum url to; do
+        case "$1" in "$to"*) [ -n "$to" ] && { echo "$url"; return; } ;; esac
+    done <"$tools/media-sources.txt"
+}
+
+# Catalogue line: file | kind | unit | lock | start | mounts | name | note
+list() {
+    rm -rf "$out/start"; mkdir "$out/start"
+    entries bundled >"$out/bundled.json"
+    entries all >"$out/media.json"
+    echo "$out: $(grep -c '"file"' "$out/bundled.json") entries bundled, $(grep -c '"file"' "$out/media.json") here, command files in start/"
+}
+
+entries() { # bundled | all
+    local sep="" url file kind unit lock start mounts name note
+    trim() { local s="${!1#"${!1%%[! ]*}"}"; printf -v "$1" %s "${s%"${s##*[! ]}"}"; }
+    echo "["
+    while IFS='|' read -r file kind unit lock start mounts name note; do
+        for v in file kind unit lock start mounts name note; do trim $v; done
+        case "$file" in ''|'#'*) continue ;; esac
+        url=""
+        case "$1:$file" in
+            *:os8/*|*:tss8/*|*:dec/*) ;;
+            *) url="$(link "$file")"; [ "$1" = all ] && [ -f "$out/$file" ] && url="" ;;
+        esac
+        printf '%s  { "name": "%s", "file": "%s", "kind": "%s", "unit": %d, "writeLock": %s' \
+            "$sep" "$name" "$file" "$kind" "$unit" "$([ "$lock" = lock ] && echo true || echo false)"
+        [ -n "$url" ] && printf ', "link": "%s"' "$url"
+        [ -n "$start" ] && printf ', "start": "%s"' "$start"
+        if [ -n "$mounts" ]; then # kind:unit:file ...
+            printf ', "mount": ['
+            local s=""
+            for m in $mounts; do
+                IFS=: read -r k u f <<<"$m"
+                printf '%s{ "kind": "%s", "unit": %d, "file": "%s", "name": "%s" }' "$s" "$k" "$u" "$f" "$(basename "$f")"
+                s=", "
+            done
+            printf ']'
+        fi
+        printf ', "note": "%s" }' "$note"
+        sep=$',\n'
+        [ "$1" = all ] && [ -z "$url" ] && start_file >"$out/start/$(basename "${file%.*}").pdp8"
+    done <"$tools/media-catalog.txt"
+    printf '\n]\n'
+}
+
+cmd="$1"; shift || true
+case "$cmd" in
+    fetch) r=0; fetch "$@" || r=1; list; exit $r ;;
+    list)  list ;;
+    *)     sed -n 2,11p "$0"; exit 1 ;;
+esac
