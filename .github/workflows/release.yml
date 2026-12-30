@@ -1,5 +1,6 @@
 # The terminal program for Linux and macOS. A tag v1.2.3 (= version in Cargo.toml) makes a
-# release; started by hand, the files are only attached to the run.
+# release; started by hand, the files are only attached to the run. Linux does not wait for
+# macOS, whose runners are often scarce: that file joins the release when it is ready.
 name: release
 
 on:
@@ -40,7 +41,7 @@ jobs:
           if-no-files-found: error
 
   macos:
-    runs-on: macos-15
+    runs-on: macos-15-intel # builds for both processors; the arm64 runners are the scarce ones
     steps:
       - uses: actions/checkout@v7
       - name: Tools
@@ -60,7 +61,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, macos]
+    needs: linux
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -69,6 +70,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: '*-linux-*'
           merge-multiple: true
       - name: Release
         env:
@@ -77,3 +79,24 @@ jobs:
           (cd dist && sha256sum rusty8* >SHA256SUMS && cat SHA256SUMS)
           gh release create "$GITHUB_REF_NAME" dist/* --title "Rusty/8 $GITHUB_REF_NAME" \
             --notes-file .github/release-notes.md --verify-tag
+
+  release-macos:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [release, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: macos
+          path: dist
+      - name: Add to the release
+        run: |
+          cd dist
+          gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS
+          sha256sum rusty8*macos* >>SHA256SUMS && cat SHA256SUMS
+          gh release upload "$GITHUB_REF_NAME" ./* --clobber
