@@ -45,4 +45,5 @@ links), `media.json` (for this copy) and `web/media/start/*.pdp8` for the native
 ## Releases
 Set the version in `Cargo.toml`, commit, then `git tag v1.2.3` and push the tag:
 `.github/workflows/release.yml` builds with `tools/package`, boots OS/8 with every program
-(`tools/smoke`, the ARM ones in QEMU) and publishes the files on GitHub.
+(`tools/smoke`, the ARM ones in QEMU) and publishes the files on GitHub. Then it starts
+`pages.yml`, which publishes the page of the same tag; a push to main only tests.
