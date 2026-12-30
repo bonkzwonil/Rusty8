@@ -49,10 +49,16 @@ jobs:
           rustup toolchain install stable --profile minimal --target x86_64-apple-darwin --target aarch64-apple-darwin
           rustup default stable
       - run: tools/package macos
-      - name: Tests
-        run: cargo test --release --locked -p rusty8-host -p rusty8-panel -p rusty8-cli
       - name: Boot OS/8 with it
         run: tools/smoke target/rusty8-macos
+      - name: Tests
+        run: |
+          set -o pipefail
+          cargo test --release --locked --no-fail-fast -p rusty8-host -p rusty8-panel -p rusty8-cli 2>&1 | tee test.log || {
+            # as annotations, which can be read without logging in
+            grep -A3 'panicked at' test.log | tr '\n' ' ' | sed 's/ -- /\n/g' | cut -c1-600 | sed 's/^/::error::/'
+            exit 1
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: macos

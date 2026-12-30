@@ -4,7 +4,7 @@
 use std::fs;
 use std::io::{Read, Write};
 use std::net::TcpStream;
-use std::os::fd::{FromRawFd, OwnedFd};
+use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
@@ -12,6 +12,11 @@ use std::time::{Duration, Instant};
 
 const BIN: &str = env!("CARGO_BIN_EXE_rusty8");
 const WAIT: Duration = Duration::from_secs(10);
+
+const O_RDWR: i32 = 2;
+/// O_NOCTTY and TIOCSWINSZ
+const NOCTTY: i32 = if cfg!(target_os = "macos") { 0x2_0000 } else { 0o400 };
+const SET_SIZE: std::ffi::c_ulong = if cfg!(target_os = "macos") { 0x8008_7467 } else { 0x5414 };
 
 /// Writes memory 0-377 to sector 0 of RK05 drive 0, then echoes the console and
 /// punches what it echoes; `!` (241) halts.
@@ -30,7 +35,7 @@ extern "C" {
     fn grantpt(fd: i32) -> i32;
     fn unlockpt(fd: i32) -> i32;
     fn ptsname(fd: i32) -> *const std::ffi::c_char;
-    fn ioctl(fd: i32, request: u64, ...) -> i32;
+    fn ioctl(fd: i32, request: std::ffi::c_ulong, ...) -> i32;
     fn kill(pid: i32, sig: i32) -> i32;
 }
 
@@ -115,13 +120,16 @@ impl Pdp8 {
         let dir = dir(name);
         // SAFETY: plain system calls; the name is copied before the next call
         let (master, slave) = unsafe {
-            let m = posix_openpt(2 | 0o400); // O_RDWR | O_NOCTTY
+            let m = posix_openpt(O_RDWR | NOCTTY);
             assert!(m >= 0 && grantpt(m) == 0 && unlockpt(m) == 0);
             let slave = std::ffi::CStr::from_ptr(ptsname(m)).to_str().unwrap().to_owned();
-            assert_eq!(ioctl(m, 0x5414, &[40u16, 100, 0, 0]), 0); // TIOCSWINSZ
             (fs::File::from(OwnedFd::from_raw_fd(m)), slave)
         };
         let tty = || fs::File::options().read(true).write(true).open(&slave).unwrap();
+        // macOS takes the size only at this end, and only while it is open
+        let end = tty();
+        // SAFETY: `struct winsize` has four u16
+        assert_eq!(unsafe { ioctl(end.as_raw_fd(), SET_SIZE, &[40u16, 100, 0, 0]) }, 0);
         let child = command(&dir, args).stdin(tty()).stdout(tty()).stderr(tty()).spawn().unwrap();
         let out = Text::collect(master.try_clone().unwrap());
         Pdp8 { child, dir, err: out.clone(), out, input: Some(Box::new(master)) }
