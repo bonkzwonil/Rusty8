@@ -41,3 +41,8 @@ and `dec` with their own terms (`web/media/README.md`) and links to the rest;
 `tools/media list` writes `bundled.json` (for the published page: missing files as
 links), `media.json` (for this copy) and `web/media/start/*.pdp8` for the native program from
 `tools/media-catalog.txt`; the test `tape_software` starts every entry of it.
+
+## Releases
+Set the version in `Cargo.toml`, commit, then `git tag v1.2.3` and push the tag:
+`.github/workflows/release.yml` builds with `tools/package`, boots OS/8 with every program
+(`tools/smoke`, the ARM ones in QEMU) and publishes the files on GitHub.

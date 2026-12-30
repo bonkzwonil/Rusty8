@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Build the terminal program and pack it: tools/package TARGET [DIR]   (DIR: dist)
+#
+#   x86_64-unknown-linux-musl  aarch64-unknown-linux-musl  armv7-unknown-linux-musleabihf
+#       one static program for every Linux of that processor, as .tar.gz and .deb
+#   macos
+#       one program for Intel and Apple processors, as .tar.gz; only on a Mac
+#
+# Needs Rust from rustup with the target, and dpkg-deb for Linux.
+set -e
+target="$1"; out="${2:-dist}"
+cd "$(dirname "$(dirname "$0")")"
+version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+build="${CARGO_TARGET_DIR:-target}"
+compile() { cargo build --release --locked -p rusty8-cli --target "$1"; }
+
+deb=
+case "$target" in
+    x86_64-*-linux-musl)       name=linux-x86_64; deb=amd64 ;;
+    aarch64-*-linux-musl)      name=linux-arm64;  deb=arm64 ;;
+    armv7-*-linux-musleabihf)  name=linux-armv7;  deb=armhf ;;
+    macos)                     name=macos ;;
+    *) sed -n '2,/^#$/p' "$0"; exit 1 ;;
+esac
+if [ "$target" = macos ]; then
+    compile x86_64-apple-darwin; compile aarch64-apple-darwin
+    bin="$build/rusty8-macos"
+    lipo -create -output "$bin" "$build"/{x86_64,aarch64}-apple-darwin/release/rusty8
+else
+    # rust-lld comes with Rust and links every processor, so no cross compiler is needed
+    export RUSTFLAGS="-Clinker=rust-lld -Clinker-flavor=ld.lld -Cstrip=symbols"
+    compile "$target"
+    bin="$build/$target/release/rusty8"
+fi
+
+mkdir -p "$out"
+tmp="$(mktemp -d)"; trap 'rm -r "$tmp"' EXIT
+dir="$tmp/rusty8-$version"
+mkdir "$dir"; chmod 755 "$dir"
+install -m 755 "$bin" "$dir/rusty8"
+install -m 644 LICENSE docs/OPERATOR.md "$dir/"
+tar -czf "$out/rusty8-$version-$name.tar.gz" -C "$tmp" "rusty8-$version"
+
+if [ -n "$deb" ]; then
+    root="$tmp/deb"; doc="$root/usr/share/doc/rusty8"
+    mkdir -p "$root/DEBIAN" "$root/usr/bin" "$doc"; chmod -R 755 "$root"
+    install -m 755 "$bin" "$root/usr/bin/rusty8"
+    install -m 644 docs/OPERATOR.md "$doc/"
+    install -m 644 LICENSE "$doc/copyright"
+    cat >"$root/DEBIAN/control" <<END
+Package: rusty8
+Version: $version
+Architecture: $deb
+Maintainer: Mathias Menzel-Nielsen <bonkzwonil@users.noreply.github.com>
+Installed-Size: $(du -sk "$root/usr" | cut -f1)
+Section: otherosfs
+Priority: optional
+Homepage: https://github.com/bonkzwonil/Rusty8
+Description: PDP-8 with operator console, telnet and front panel
+ Rusty/8 emulates a PDP-8/I or PDP-8/E with 32K, EAE, DECtape, RK05, RX01,
+ RF08, paper tape and five terminals. The front panel in the terminal shows
+ how long each lamp is lit, with the glow of real bulbs.
+END
+    dpkg-deb --root-owner-group --build "$root" "$out/rusty8_${version}_$deb.deb" >/dev/null
+fi
+ls -l "$out"/rusty8[-_]"$version"[-_]*

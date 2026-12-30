@@ -1,5 +1,6 @@
 //! Raw mode and size of the terminal, without dependencies.
 
+use std::ffi::c_ulong;
 use std::io::IsTerminal;
 use std::sync::OnceLock;
 
@@ -10,11 +11,11 @@ extern "C" {
     fn tcgetattr(fd: i32, t: *mut Termios) -> i32;
     fn tcsetattr(fd: i32, when: i32, t: *const Termios) -> i32;
     fn cfmakeraw(t: *mut Termios);
-    fn ioctl(fd: i32, request: u64, ...) -> i32;
+    fn ioctl(fd: i32, request: c_ulong, ...) -> i32;
 }
 
 const TCSADRAIN: i32 = 1;
-const TIOCGWINSZ: u64 = if cfg!(target_os = "macos") { 0x4008_7468 } else { 0x5413 };
+const TIOCGWINSZ: c_ulong = if cfg!(target_os = "macos") { 0x4008_7468 } else { 0x5413 };
 
 /// The settings to go back to; empty if standard input is not a terminal
 static COOKED: OnceLock<Termios> = OnceLock::new();

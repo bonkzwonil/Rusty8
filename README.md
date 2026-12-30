@@ -23,6 +23,12 @@ choose *Boot* at "OS/8 V3D system DECtape", click the terminal and type `DIR`.
 It runs OS/8, TSS/8 with several users, FOCAL, BASIC and FORTRAN IV, at the speed of the
 original or as fast as your computer can.
 
+## Installing
+
+The page needs nothing. The terminal program for Linux (PC and Raspberry Pi, also as `.deb`) and
+macOS is under [Releases](https://github.com/bonkzwonil/Rusty8/releases), with a short
+introduction. There is no version for Windows on purpose.
+
 ## Building
 
 With [Guix](https://guix.gnu.org) nothing has to be installed; `./mk` enters
