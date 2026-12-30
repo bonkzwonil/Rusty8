@@ -4,6 +4,9 @@ A PDP-8 with blinkenlights: in the browser, and in the terminal with an operator
 telnet. The name follows the *Straight-8*, the first PDP-8 of 1965; in file names it is
 `rusty8`. No dependencies: no crates, no npm packages.
 
+**[Try it in the browser: bonkzwonil.github.io/Rusty8](https://bonkzwonil.github.io/Rusty8/)** –
+choose *Boot* at "OS/8 V3D system DECtape", click the terminal and type `DIR`.
+
 ![Rusty/8 in the browser: front panel, Teletype and DECtape with OS/8 running](docs/img/web.png)
 
 ## What it emulates

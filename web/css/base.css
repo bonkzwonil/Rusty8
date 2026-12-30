@@ -68,3 +68,4 @@ section { scroll-margin-top: 56px; }
   .column { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 }
 footer { padding: 4px 16px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+footer a { color: var(--cream); }
