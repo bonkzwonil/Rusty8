@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "rusty8-cli"
-version = "0.1.0"
+version = "0.8.0"
 dependencies = [
  "rusty8-core",
  "rusty8-host",
@@ -13,25 +13,25 @@ dependencies = [
 
 [[package]]
 name = "rusty8-core"
-version = "0.1.0"
+version = "0.8.0"
 
 [[package]]
 name = "rusty8-host"
-version = "0.1.0"
+version = "0.8.0"
 dependencies = [
  "rusty8-core",
 ]
 
 [[package]]
 name = "rusty8-panel"
-version = "0.1.0"
+version = "0.8.0"
 dependencies = [
  "rusty8-core",
 ]
 
 [[package]]
 name = "rusty8-wasm"
-version = "0.1.0"
+version = "0.8.0"
 dependencies = [
  "rusty8-core",
 ]
