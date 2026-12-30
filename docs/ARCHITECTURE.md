@@ -35,8 +35,8 @@ with its own CSS file; they know `machine` and its events, and nothing of each o
 
 ## Licensed material
 No PDP-8 software is in git. `./mk fetch` downloads it to `web/media/` from the public archives
-listed with their hashes in `tools/media-sources.txt`. The published page contains `os8`, `tss8`
-and `dec` with their own terms (`web/media/README.md`) and links to the rest;
+listed with their hashes in `tools/media-sources.txt`. The published page contains `os8`, `simh-os8`,
+`tss8` and `dec` with their own terms (`web/media/README.md`) and links to the rest;
 `.github/workflows/pages.yml` fetches them, builds the page and puts it on GitHub Pages.
 `tools/media list` writes `bundled.json` (for the published page: missing files as
 links), `media.json` (for this copy) and `web/media/start/*.pdp8` for the native program from

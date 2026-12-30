@@ -8,17 +8,17 @@ os8/al-5596d-ba-fr4-v3d-2.1978.tu56     | dectape | 1 | lock |       | | OS/8 FO
 os8/al-5642a-ba-macrel-linker.1978.tu56 | dectape | 1 | lock |       | | OS/8 MACREL and LINK        | Not bootable. For drive 1: DIR DTA1:
 tss8/tss8_init.bin                      | bin     | 0 |      | 24200 | rf08:0:tss8/tss8_rf.dsk | TSS/8 time sharing | Answer START, the date (03-30-74) and the time (10:15). Then press Return, LOGIN 2 LXHE, R BASIC.
 dec/focal69.pt                          | bin     | 0 |      |       | | FOCAL-69                    | Prompt is an asterisk. TYPE FSQT(2) prints a root.
-dec/binloader.pt                        | reader  | 0 |      |       | | BIN loader on paper tape    | Boot with the RIM loader; it stays in the last page of memory and starts at 7777.
+dec/binloader.pt                        | reader  | 0 |      |       | | BIN loader on paper tape    | Boot it with the RIM loader; it stays in the last page of memory and starts at 7777.
 simh-os8/Disks/os8_rx.dsk               | rx01    | 0 |      |       | | OS/8 on floppy              | Boot it, then DIR. Its BASIC is damaged (BAD FILE, in SIMH as well).
 simh-os8/Disks/os8f4_rx.dsk             | rx01    | 0 |      |       | | OS/8 FORTRAN IV on floppy   | Boot it, then DIR.
 pdp8online/baird_games.rx01             | rx01    | 0 |      |       | | Casino Digital, 14 games    | Boot it. R CHESS, R WUMPUS, R SPACWR and others; CTRL-C ends a game.
 pdp8online/diag-games-kermit.rk05       | rk05    | 0 |      |       | | Field service disk          | OS/8 with DEC diagnostics, BASIC, chess, music and Kermit.
-pdp8online/disk2.fortran.rk05           | rk05    | 0 |      |       | | OS/8 FORTRAN IV disk        | Boot it, then DIR. FORTRAN II and IV with their libraries.
+os8/disk2.fortran.rk05                  | rk05    | 0 |      |       | | OS/8 FORTRAN IV disk        | Boot it, then DIR. FORTRAN II and IV with their libraries.
 pdp8online/multos8.rk05                 | rk05    | 0 |      |       | | OS/8 and MULTOS-8           | Boot it: OS/8 with full-screen editors. MULTOS-8 is a multi-user system on top of it.
-pdp8online/tc08diag.tu56                | dectape | 0 |      |       | | TC08 diagnostic DECtape     | A small OS/8 with the DECtape diagnostics TCBASX and TCRANX.
-tapes/focal71.bin                       | bin     | 0 |      |       | | FOCAL-71                    | Prompt is an asterisk. TYPE FSQT(2) prints a root.
+dec/tc08diag.tu56                       | dectape | 0 |      |       | | TC08 diagnostic DECtape     | A small OS/8 with the DECtape diagnostics TCBASX and TCRANX.
+dec/focal71.bin                         | bin     | 0 |      |       | | FOCAL-71                    | Prompt is an asterisk. TYPE FSQT(2) prints a root.
 tapes/chess.bin                         | bin     | 0 |      | 5000  | | Chess for 4K                | The computer opens. Answer with two squares in octal, such as 6343.
-tapes/8k-basic.ptp                      | bin     | 0 |      | 1000  | | 8K BASIC                    | It answers READY. A program needs an END line.
-tapes/edu10-basic.ptp                   | reader  | 0 |      |       | | EduSystem 10 BASIC          | This tape loads itself: boot it with the RIM loader and wait half a minute. Then answer G and 1.
+dec/8k-basic.ptp                        | bin     | 0 |      | 1000  | | 8K BASIC                    | It answers READY. A program needs an END line.
+dec/edu10-basic.ptp                     | reader  | 0 |      |       | | EduSystem 10 BASIC          | This tape loads itself: boot it and wait half a minute. Then answer G and 1.
 slyngstad/misc/blackjack-pb             | bin     | 0 |      |       | | Blackjack                   | Answer the questions and press Return.
 slyngstad/misc/chess-endgame-pb         | bin     | 0 |      |       | | Chess end game              | King and queen against your king. It explains itself.

@@ -1,6 +1,6 @@
 # Downloads of ./mk fetch: SHA-256, URL, target in web/media/ (ending in / = unpack there).
 # The hash was taken at the first download; a file with other contents is refused.
-# os8/, tss8/ and dec/ are published with the page (./mk fetch site gets only these)
+# os8/, simh-os8/, tss8/ and dec/ are published with the page (./mk fetch site gets only these)
 e7d9297d0b8db47ae8e08590ae14568bb4cdb051499ac5c9246fbf82534a7260 https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/os8/LICENSE.md os8/LICENSE.md
 b8010013e0fe4049b8cc7fc7c6d4434ba1afd848318b23d064349752eca55af0 https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/os8/al-4711c-ba-os8-v3d-1.1978.tu56 os8/al-4711c-ba-os8-v3d-1.1978.tu56
 7b74b6e180c662da7a4ffbd6327453af4f49cf42ff2863f075ab4b30cd36b1c1 https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/os8/al-4712c-ba-os8-v3d-2.1978.tu56 os8/al-4712c-ba-os8-v3d-2.1978.tu56
@@ -12,16 +12,16 @@ d769bf80666276b19363e38b8eab513d8eccecf2a5cfa2f678bfe039840810a0 https://raw.git
 cd0ebc583801d7f9effb7c1a6eb3ef83c5b0a3dd6e7487e50972a845a18d92ca https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/tss8/tss8_rf.dsk tss8/tss8_rf.dsk
 85600111862f6f7d781281edb3d27ddd8fab5a9d3226223113cb7416fcd417e9 https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/copytoUSBsticks/focal69.pt dec/focal69.pt
 9c6340d4c5390f0d3a2bd0954d31228915d5b906f3fda5785bfdeb61b976ea16 https://raw.githubusercontent.com/tangentsoft/pidp8i/761cafef7eaf827be5e47d7a6502e64213044455/media/copytoUSBsticks/binloader.pt dec/binloader.pt
-# the page only links to these
 62f54a4f63b33e95daff821b453ded63e710da1d905b1a5f74ba052d6446b072 http://simh.trailing-edge.com/kits/os8swre.tar.Z simh-os8/
+1adb48fb18821a6a5318017a6e01af8b35c389c20aa54772996a257811d38dcd http://www.pdp8online.com/ftp/images/os8/disk2.fortran.rk05 os8/disk2.fortran.rk05
+facc8614827cb7509eaa2cbb01053890cbdc6692555adc18d1fd0789ab0d48d9 http://www.pdp8online.com/ftp/images/os8/tc08diag.tu56 dec/tc08diag.tu56
+c7c4acc55e5976aeea09eb9d588e215efdb438b21108cb4f5483490dc3b541ee http://www.pdp8online.com/ftp/images/paper_tape/focal71.bin dec/focal71.bin
+2903c74ce02e046c4d4f48b1a5ee609854a0730b62e292dc27a36a22618748e6 http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/basic/dec-08-lbasa-a-pb.ptp dec/8k-basic.ptp
+8ca229cb7825e2715c1a714520a837a3b20d8551030899e1e0b90e82c853d8ed http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/basic/edusystem-10/dec-08-ed10a-a-pb-new.ptp dec/edu10-basic.ptp
+# the page only links to these
 6227b3aa73a5f87353f3c4bbc291d7d458741174e654afa517e8dfe8a3ca438c http://www.bitsavers.org/bits/DEC/pdp8/From_Vince_Slyngstad/AllFiles.tar.gz slyngstad/
 6d0e625f0297dccdac0d28522151566dd9bcb9454417df35c3c29abb3a0eba3e http://www.pdp8online.com/ftp/images/os8/diag-games-kermit.rk05 pdp8online/diag-games-kermit.rk05
-1adb48fb18821a6a5318017a6e01af8b35c389c20aa54772996a257811d38dcd http://www.pdp8online.com/ftp/images/os8/disk2.fortran.rk05 pdp8online/disk2.fortran.rk05
 7a654cc1f0f3726ebaa65d428cfdd586973549ae283fc8806aa9fe0be53b09ef http://www.pdp8online.com/ftp/images/os8/multos8.rk05 pdp8online/multos8.rk05
 2d6cd0f42c3c4df6cad86e426d0686818573b9bff5228143fd7288c04ad63475 http://www.pdp8online.com/ftp/images/os8/baird_games.rx01 pdp8online/baird_games.rx01
-facc8614827cb7509eaa2cbb01053890cbdc6692555adc18d1fd0789ab0d48d9 http://www.pdp8online.com/ftp/images/os8/tc08diag.tu56 pdp8online/tc08diag.tu56
-c7c4acc55e5976aeea09eb9d588e215efdb438b21108cb4f5483490dc3b541ee http://www.pdp8online.com/ftp/images/paper_tape/focal71.bin tapes/focal71.bin
 ba9c13f8c8bec33fa941796ebf647045ba1a27e3586cad43e60fab0c1dfe8a4b http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/set1/CHESS.BIN tapes/chess.bin
-2903c74ce02e046c4d4f48b1a5ee609854a0730b62e292dc27a36a22618748e6 http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/basic/dec-08-lbasa-a-pb.ptp tapes/8k-basic.ptp
 1bf4793d4614ad26763bfd8ef04787a9e6de60fa80e542609e2a01cf194d5593 http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/basic/edu20-basic.ptp tapes/edu20-basic.ptp
-8ca229cb7825e2715c1a714520a837a3b20d8551030899e1e0b90e82c853d8ed http://www.bitsavers.org/bits/DEC/pdp8/papertapeImages/basic/edusystem-10/dec-08-ed10a-a-pb-new.ptp tapes/edu10-basic.ptp

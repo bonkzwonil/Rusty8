@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Does a built program work? tools/smoke PROGRAM...   (for example qemu-arm-static ./rusty8)
-# Boots OS/8 from DECtape (./mk fetch site) and looks for BASIC in the directory.
+# Boots OS/8 from DECtape and looks at the directory. Downloads that tape if it is not here.
 set -e
 "$@" --version
 tape="$(dirname "$0")/../web/media/os8/al-4711c-ba-os8-v3d-1.1978.tu56"
+if [ ! -f "$tape" ]; then
+    mkdir -p "$(dirname "$tape")"
+    curl -fsSL --retry 3 -o "$tape" "$(grep -o 'http[^ ]*al-4711c[^ ]*' "$(dirname "$0")/media-sources.txt")"
+fi
 script="$(mktemp)"; trap 'rm "$script"' EXIT
 printf '%s\n' 'wait .' 'send DIR\r' 'wait PIP   .SV' 'wait FREE BLOCKS' >"$script"
 "$@" --dt0 "$tape" --boot dt0 --discard --speed max --script "$script"

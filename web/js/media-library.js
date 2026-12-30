@@ -97,9 +97,10 @@ export async function mountLibrary(root, machine, driveOf) {
     if (!drive) return null;
     const mounted = () => mountedIn(drive, item);
     const buttons = [button('Mount', () => attempt(async () => await mountOthers(item) && mount(item)))];
-    if (drive.boots) {
+    const paper = item.kind === 'reader'; // starts with the RIM loader, always from the front of the tape
+    if (drive.boots || paper) {
       buttons.unshift(button('Boot', () => attempt(async () => {
-        if (await mountOthers(item) && (mounted() || await mount(item))) await drive.boot();
+        if (await mountOthers(item) && (mounted() && !paper || await mount(item))) await drive.boot();
       }), 'is-main'));
     }
     return { item, where, drive, mounted, el: row(item, where, ...actions(item, buttons)) };

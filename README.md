@@ -117,10 +117,10 @@ None is in this repository. `./mk fetch` downloads it from public archives, chec
 ([list](tools/media-sources.txt)) and writes start files for the terminal program to
 `web/media/start/`, to be used like `rusty8 --panel web/media/start/chess.pdp8`.
 
-The published page contains OS/8 V3D with FORTRAN IV and MACREL, TSS/8, FOCAL-69 and the BIN
-loader. They are DEC's work, for **non-commercial use only** ([terms](web/media/README.md)), and
-not covered by the licence of the emulator. To chess, BASIC, games, MULTOS-8 and diagnostics the
-page has links; download a file there and open it with **Open file**.
+The published page contains OS/8 on DECtape, floppy and disk, with FORTRAN IV and MACREL; TSS/8;
+FOCAL, 8K BASIC, EduSystem 10 BASIC and a DECtape diagnostic. They are DEC's work, for **non-commercial use only** ([terms](web/media/README.md)), and
+not covered by the licence of the emulator. To games, chess, MULTOS-8 and a field service disk
+the page has links; download a file there and open it with **Open file**.
 
 ## Thanks
 

@@ -35,7 +35,8 @@ case "$cmd" in
         [ -f web/media/tss8/tss8_rf.dsk ] || { echo "first: ./mk fetch site"; exit 1; }
         [ -n "$1" ] && [ -f web/rusty8.wasm ] || { echo "usage: ./mk site DIR, after ./mk wasm"; exit 1; }
         mkdir -p "$1"
-        git ls-files web | grep -v '^web/test/' | tar -cf - -T - web/rusty8.wasm web/media/{bundled.json,os8,tss8,dec} | tar -xf - -C "$1" --strip-components=1
+        git ls-files web | grep -v '^web/test/' | tar -cf - -T - web/rusty8.wasm web/media/{bundled.json,os8,simh-os8,tss8,dec} | tar -xf - -C "$1" --strip-components=1
+        chmod -R a+rX "$1" # some archives have private files
         echo "$1: $(du -sh "$1" | cut -f1)" ;;
     serve)  exec python3 -m http.server --bind 127.0.0.1 -d web "${1:-8088}" ;;
     fetch)

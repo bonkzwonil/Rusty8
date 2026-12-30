@@ -30,7 +30,6 @@ jobs:
           rustup default stable
           sudo apt-get -qq update
           sudo apt-get -qq install -y qemu-user-static
-      - run: ./mk fetch site
       - run: tools/package ${{ matrix.target }}
       - name: Boot OS/8 with it
         run: tools/smoke ${{ matrix.run }} target/${{ matrix.target }}/release/rusty8
@@ -52,11 +51,7 @@ jobs:
       - name: Tests
         run: cargo test --release --locked -p rusty8-host -p rusty8-panel -p rusty8-cli
       - name: Boot OS/8 with it
-        run: |
-          mkdir -p web/media/os8
-          curl -fsSLo web/media/os8/al-4711c-ba-os8-v3d-1.1978.tu56 \
-            "$(grep -o 'https[^ ]*al-4711c[^ ]*' tools/media-sources.txt)"
-          tools/smoke target/rusty8-macos
+        run: tools/smoke target/rusty8-macos
       - uses: actions/upload-artifact@v7
         with:
           name: macos

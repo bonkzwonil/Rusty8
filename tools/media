@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The software in web/media/. None of it is in git; os8, tss8 and dec are published with the
+# The software in web/media/. None of it is in git; os8, simh-os8, tss8 and dec are published with the
 # page (see web/media/README.md), to everything else the page only links.
 #
 #   tools/media fetch [site]   (./mk fetch) download what media-sources.txt lists and check the
@@ -22,7 +22,7 @@ fetch() {
     mkdir -p "$out/.cache"
     while read -r sum url to; do
         case "$sum" in ''|'#'*) continue ;; esac
-        case "$1:$to" in site:os8/*|site:tss8/*|site:dec/*) ;; site:*) continue ;; esac
+        case "$1:$to" in site:os8/*|site:simh-os8/*|site:tss8/*|site:dec/*) ;; site:*) continue ;; esac
         case "$to" in */) file="$out/.cache/$(basename "$url")" ;; *) file="$out/$to" ;; esac
         if ! check "$sum" "$file"; then
             echo "$url"
@@ -98,7 +98,7 @@ entries() { # bundled | all
         case "$file" in ''|'#'*) continue ;; esac
         url=""
         case "$1:$file" in
-            *:os8/*|*:tss8/*|*:dec/*) ;;
+            *:os8/*|*:simh-os8/*|*:tss8/*|*:dec/*) ;;
             *) url="$(link "$file")"; [ "$1" = all ] && [ -f "$out/$file" ] && url="" ;;
         esac
         printf '%s  { "name": "%s", "file": "%s", "kind": "%s", "unit": %d, "writeLock": %s' \

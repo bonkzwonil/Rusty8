@@ -35,6 +35,8 @@ jobs:
             web/media/os8
             web/media/tss8
             web/media/dec
+            web/media/simh-os8
+            web/media/.cache
           key: media-${{ hashFiles('tools/media-sources.txt') }}
 
       - run: ./mk fetch site
